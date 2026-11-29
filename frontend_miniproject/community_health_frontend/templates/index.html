@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JalRaksha | Community Health Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✚</div><div><strong>JalRaksha</strong><span>COMMUNITY HEALTH</span></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+    <a class="nav-item" href="#map-section"><span>⌖</span> Risk map</a>
+    <a class="nav-item" href="#reports"><span>＋</span> Case reports</a>
+    <a class="nav-item" href="#alerts"><span>⚑</span> Alerts & actions</a>
+    <div class="sidebar-bottom"><div class="secure-icon">✓</div><strong>Prototype mode</strong><p>Sample data only. No patient-identifiable information is stored.</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">PUBLIC HEALTH INTELLIGENCE</div><h1>Community Health Dashboard</h1><p class="subheading">Monitor water-borne disease signals and coordinate early action.</p></div>
+      <div class="top-actions"><span class="live-pill"><i></i> DEMO DATA</span><div class="user-chip"><div class="avatar">HA</div><div><b>Health Admin</b><small>District overview</small></div></div></div>
+    </header>
+
+    <section id="overview" class="stats-grid">
+      <article class="stat-card"><div class="stat-top"><span>Reported cases</span><span class="stat-icon blue">＋</span></div><strong id="totalCases">42</strong><small><b class="positive">+8</b> compared with previous period</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Villages monitored</span><span class="stat-icon teal">⌖</span></div><strong id="villageCount">8</strong><small>Across the demo district</small></article>
+      <article class="stat-card"><div class="stat-top"><span>High-risk locations</span><span class="stat-icon red">!</span></div><strong id="highRiskCount">2</strong><small>Require priority investigation</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Open actions</span><span class="stat-icon amber">⚑</span></div><strong id="openActions">3</strong><small>Reported or under investigation</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel map-panel" id="map-section">
+        <div class="panel-heading"><div><h2>Geographical risk overview</h2><p>Illustrative village locations · Karnataka demo region</p></div><span class="outline-tag">LIVE VIEW</span></div>
+        <div id="map"></div>
+        <div class="map-legend"><span><i class="dot low"></i> Low</span><span><i class="dot medium"></i> Medium</span><span><i class="dot high"></i> High</span></div>
+      </article>
+      <article class="panel risk-panel">
+        <div class="panel-heading"><div><h2>Priority locations</h2><p>Ranked by current risk level</p></div><a href="#reports">View reports ↗</a></div>
+        <div id="priorityList" class="priority-list"></div>
+      </article>
+    </section>
+
+    <section class="content-grid lower-grid">
+      <article class="panel" id="reports">
+        <div class="panel-heading"><div><h2>Recent case reports</h2><p>Reports submitted by community health workers</p></div><button class="primary-btn" id="openModal">＋ Add report</button></div>
+        <div class="table-wrap"><table><thead><tr><th>VILLAGE</th><th>DATE</th><th>CASES</th><th>WATER QUALITY</th><th>RISK</th><th>STATUS</th></tr></thead><tbody id="reportsTable"></tbody></table></div>
+      </article>
+      <article class="panel" id="alerts">
+        <div class="panel-heading"><div><h2>Action tracker</h2><p>Response workflow for flagged areas</p></div></div>
+        <div id="actionList" class="action-list"></div>
+      </article>
+    </section>
+
+    <footer>JalRaksha prototype · Decision-support only · Risk scores are illustrative and are not medical diagnoses.</footer>
+  </main>
+
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal">
+      <div class="modal-head"><div><span class="eyebrow">FIELD DATA ENTRY</span><h2>Submit a case report</h2></div><button class="close-btn" id="closeModal">×</button></div>
+      <form id="reportForm">
+        <div class="form-grid">
+          <label>Village name<input name="village" required placeholder="e.g. Kallur"></label>
+          <label>Report date<input name="date" type="date" required></label>
+          <label>Number of cases<input name="cases" type="number" min="1" required placeholder="e.g. 6"></label>
+          <label>Primary symptoms<select name="symptoms"><option>Diarrhoea</option><option>Vomiting</option><option>Diarrhoea and vomiting</option><option>Other gastrointestinal symptoms</option></select></label>
+          <label>Turbidity (NTU)<input name="turbidity" type="number" min="0" step="0.1" placeholder="e.g. 8"></label>
+          <label>Rainfall in last 7 days (mm)<input name="rainfall" type="number" min="0" step="0.1" placeholder="e.g. 65"></label>
+          <label class="full">Field notes<textarea name="notes" rows="3" placeholder="Optional observations. Do not enter patient names or personal identifiers."></textarea></label>
+        </div>
+        <div class="form-note">Demo risk estimate uses simple thresholds. Connect your trained ML model for validated predictions.</div>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Save report</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
